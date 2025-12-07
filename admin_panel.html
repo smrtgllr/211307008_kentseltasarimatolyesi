@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>ADMİN PANELİ - Kentsel Tasarım Atölyesi</title>
+    <link href="assets/css/style.css" rel="stylesheet"> 
+    <style>
+        /* Sadece Admin Paneli için özel stil (Basit, düzenli) */
+        body { background-color: #f4f4f4; color: #333; }
+        .admin-sidebar { width: 250px; float: left; padding: 20px; background: #1F456E; min-height: 100vh; color: #fff; }
+        .admin-content { margin-left: 270px; padding: 20px; }
+        .admin-card { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="admin-sidebar">
+        <h3>İçerik Yönetimi</h3>
+        <ul>
+            <li><a href="#proje">Proje Yönetimi</a></li>
+            <li><a href="#duyuru">Duyuru/Haber Ekle</a></li>
+            <li><a href="#birim">Birim Yönetimi</a></li>
+        </ul>
+    </div>
+    
+    <div class="admin-content">
+        <h2>Admin Paneli - Kentsel Tasarım Atölyesi</h2>
+        <p>Sunucu kodu olmadan, içerik güncelleme mantığının tasarımı.</p>
+        
+        <h3 id="duyuru">Yeni Duyuru Ekleme</h3>
+
+<div class="admin-card">
+    <h4>Duyuru/Haber Bilgileri</h4>
+    <form action="#" method="POST"> 
+        <div style="margin-bottom: 15px;">
+            <label for="duyuru-baslik" style="display: block; font-weight: bold;">Başlık:</label>
+            <input type="text" id="duyuru-baslik" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Duyuru Başlığı (Örn: Yeni Proje İhale Duyurusu)">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="duyuru-icerik" style="display: block; font-weight: bold;">İçerik (Açıklama):</label>
+            <textarea id="duyuru-icerik" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" rows="5" placeholder="Detaylı Duyuru Metnini Giriniz."></textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="duyuru-resim" style="display: block; font-weight: bold;">Görsel Ekleme (Resim/Şema):</label>
+            <input type="file" id="duyuru-resim" accept="image/*" style="display: block; margin-top: 5px;">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="duyuru-dokuman" style="display: block; font-weight: bold;">Belge Ekleme (PDF/Word):</label>
+            <input type="file" id="duyuru-dokuman" accept=".pdf, .doc, .docx" style="display: block; margin-top: 5px;">
+        </div>
+        
+        <button type="submit" style="padding: 10px 15px; background-color: #4FD2C2; border: none; border-radius: 4px; color: #1F456E; cursor: pointer; font-weight: bold;">Duyuruyu Yayınla (Eylem Tasarımı)</button>
+    </form>
+</div>
+
+<h3 id="proje" style="margin-top: 30px;">Proje Yönetimi (Ekleme/Güncelleme)</h3>
+<div class="admin-card">
+    <h4>Yeni Mimari Proje Kaydı</h4>
+    <form action="#" method="POST"> 
+        <div style="margin-bottom: 15px;">
+            <label for="proje-ad" style="display: block; font-weight: bold;">Proje Adı:</label>
+            <input type="text" id="proje-ad" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Örn: Kocaeli Akıllı Konut Projesi">
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="proje-tur" style="display: block; font-weight: bold;">Proje Türü (Grafik Verisi):</label>
+            <select id="proje-tur" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="konut">Konut</option>
+                <option value="ofis">Ofis</option>
+                <option value="kamusal">Kamusal Alan</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="proje-icerik" style="display: block; font-weight: bold;">Kısa Açıklama (Slider Metni):</label>
+            <textarea id="proje-icerik" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" rows="3" placeholder="Slider üzerinde görünecek kısa açıklama."></textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="proje-gorsel" style="display: block; font-weight: bold;">Slider Görseli Yükle:</label>
+            <input type="file" id="proje-gorsel" accept="image/*" style="display: block; margin-top: 5px;">
+        </div>
+        
+        <button type="submit" style="padding: 10px 15px; background-color: #4FD2C2; border: none; border-radius: 4px; color: #1F456E; cursor: pointer; font-weight: bold;">Proje Kaydet</button>
+    </form>
+</div>
+<h3 id="birim" style="margin-top: 30px;">Birim Yönetimi (İçerik Güncelleme)</h3>
+<div class="admin-card">
+    <h4>Mevcut Birim İçeriğini Düzenle</h4>
+    <form action="#" method="POST"> 
+        <div style="margin-bottom: 15px;">
+            <label for="birim-secim" style="display: block; font-weight: bold;">Düzenlenecek Birim:</label>
+            <select id="birim-secim" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                <option value="mimari">Mimari Tasarım</option>
+                <option value="icmekan">İç Mekan Çözümleri</option>
+                <option value="proje_yonetimi">Proje Yönetimi</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="birim-misyon" style="display: block; font-weight: bold;">Birim Misyon/Vizyon Metni:</label>
+            <textarea id="birim-misyon" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" rows="5" placeholder="Birim Hakkında Detaylı Bilgi Giriniz."></textarea>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+            <label for="birim-sorumlu" style="display: block; font-weight: bold;">Birim Sorumlusu Adı:</label>
+            <input type="text" id="birim-sorumlu" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;" placeholder="Örn: Mimar Ali Yılmaz">
+        </div>
+        
+        <button type="submit" style="padding: 10px 15px; background-color: #4FD2C2; border: none; border-radius: 4px; color: #1F456E; cursor: pointer; font-weight: bold;">Birim İçeriğini Güncelle</button>
+    </form>
+</div>
+        </div>
+</body>
+</html>
